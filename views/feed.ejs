@@ -1,0 +1,37 @@
+<h2>Welcome <%= user.username %></h2>
+<a href="/upload">Upload Post</a>
+<form action="/logout" method="GET" style="display:inline-block;margin-left:20px;">
+  <button type="submit">Logout</button>
+</form>
+
+<% posts.forEach(post => { %>
+  <div style="border:1px solid black; margin:10px; padding:10px;">
+    <!-- Post user -->
+    <p><b><%= post.user.username %></b></p>
+
+    <!-- Post image -->
+    <img src="/uploads/<%= post.image %>" width="200"><br>
+
+    <!-- Post caption -->
+    <p><%= post.caption %></p>
+
+    <!-- Uploaded time -->
+    <small>Uploaded <%= moment(post.createdAt).fromNow() %></small>
+
+    <!-- Like button -->
+    <form action="/like/<%= post._id %>" method="post">
+      <button type="submit">❤️ <%= post.likes.length %></button>
+    </form>
+
+    <!-- Comment form -->
+    <form action="/comment/<%= post._id %>" method="post">
+      <input name="comment" placeholder="comment" required>
+      <button type="submit">Comment</button>
+    </form>
+
+    <!-- Display comments -->
+    <% post.comments.forEach(c => { %>
+      <p><b><%= c.user.username %>:</b> <%= c.text %></p>
+    <% }) %>
+  </div>
+<% }) %>
